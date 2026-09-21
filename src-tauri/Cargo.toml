@@ -1,0 +1,33 @@
+[package]
+name = "silly-cat-break-reminder"
+version = "1.0.0"
+description = "Black and white Silly Cat Desktop Break Reminder App for Windows"
+authors = ["Antigravity"]
+edition = "2021"
+
+[lib]
+name = "silly_cat_break_reminder_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+# Cross-platform "seconds since last input" query — mirrors Electron's
+# powerMonitor.getSystemIdleTime() used for the pause-when-idle feature.
+user-idle = "0.6"
+base64 = "0.22"
+
+[profile.release]
+# Keep the shipped binary as small as possible.
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

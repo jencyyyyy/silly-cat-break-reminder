@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+src-tauri/target/
+
+# Electron leftovers (if any)
+build/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
